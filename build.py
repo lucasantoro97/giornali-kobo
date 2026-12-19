@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Build the daily newspapers and the OPDS catalog for the Kobo Library app."""
 import concurrent.futures
 import datetime
@@ -36,19 +36,19 @@ INTERNATIONAL = [
     ("washpost", "The Washington Post", "recipes/washpost.recipe"),
     ("latimes", "Los Angeles Times", "recipes/latimes.recipe"),
     ("lemonde", "Le Monde", "recipes/lemonde.recipe"),
-    ("liberation", "Libération", "recipes/liberation.recipe"),
-    ("elpais", "El País", "recipes/elpais.recipe"),
+    ("liberation", "LibÃ©ration", "recipes/liberation.recipe"),
+    ("elpais", "El PaÃ­s", "recipes/elpais.recipe"),
     ("elmundo", "El Mundo", "recipes/elmundo.recipe"),
-    ("elperiodico", "El Periódico", "recipes/elperiodico.recipe"),
-    ("clarin", "Clarín", "recipes/clarin.recipe"),
-    ("lanacion", "La Nación", "recipes/lanacion.recipe"),
+    ("elperiodico", "El PeriÃ³dico", "recipes/elperiodico.recipe"),
+    ("clarin", "ClarÃ­n", "recipes/clarin.recipe"),
+    ("lanacion", "La NaciÃ³n", "recipes/lanacion.recipe"),
     ("folha", "Folha de S.Paulo", "recipes/folha.recipe"),
     ("spiegel", "Der Spiegel", "recipes/spiegel.recipe"),
     ("spiegel_int", "Der Spiegel International", "recipes/spiegel_int.recipe"),
     ("zeit", "Die Zeit", "recipes/zeit.recipe"),
     ("faz", "Frankfurter Allgemeine Zeitung", "recipes/faz.recipe"),
-    ("sueddeutsche", "Süddeutsche Zeitung", "recipes/sueddeutsche.recipe"),
-    ("nzz", "Neue Zürcher Zeitung", "recipes/nzz.recipe"),
+    ("sueddeutsche", "SÃ¼ddeutsche Zeitung", "recipes/sueddeutsche.recipe"),
+    ("nzz", "Neue ZÃ¼rcher Zeitung", "recipes/nzz.recipe"),
     ("japantimes", "The Japan Times", "recipes/japantimes.recipe"),
     ("timesofindia", "The Times of India", "recipes/timesofindia.recipe"),
     ("straitstimes", "The Straits Times", "recipes/straitstimes.recipe"),
@@ -57,7 +57,7 @@ INTERNATIONAL = [
     ("nzherald", "The New Zealand Herald", "recipes/nzherald.recipe"),
     ("smh", "The Sydney Morning Herald", "recipes/smh.recipe"),
     ("cbc", "CBC News", "recipes/cbc.recipe"),
-    ("hurriyet", "Hürriyet", "recipes/hurriyet.recipe"),
+    ("hurriyet", "HÃ¼rriyet", "recipes/hurriyet.recipe"),
     ("moscowtimes", "The Moscow Times", "recipes/moscowtimes.recipe"),
     ("kyivpost", "Kyiv Post", "recipes/kyivpost.recipe"),
 ]
@@ -87,7 +87,7 @@ def build_one(job):
         res = subprocess.run(
             ["ebook-convert", recipe, dst, "--title", f"{title} {today_iso}",
              "--epub-max-image-size", MAX_IMAGE_SIZE],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900,
         )
         ok = res.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 5000
         size = os.path.getsize(dst) if os.path.exists(dst) else 0
@@ -159,7 +159,7 @@ def main():
                 link = f"{BASE_URL}/feed/{slug}/{iso}.epub"
                 entries.append(f"""  <entry>
     <id>urn:giornali-kobo:{slug}:{iso}</id>
-    <title>{esc(title)} — {italian_date(iso)}</title>
+    <title>{esc(title)} â€” {italian_date(iso)}</title>
     <updated>{stamp}</updated>
     <author><name>{esc(title)}</name></author>
     <dc:language>it</dc:language>
@@ -185,7 +185,7 @@ def main():
     <content type="text">Ultima edizione: {italian_date(files[0])}</content>
     <link rel="subsection" href="{BASE_URL}/feed/{slug}/index.xml" type="application/atom+xml;profile=opds-catalog"/>
   </entry>""")
-            section_rows.append(f"<li><b>{esc(title)}</b> — ultima edizione: {italian_date(files[0])} (<a href=\"feed/{slug}/{files[0]}.epub\">EPUB</a>)</li>")
+            section_rows.append(f"<li><b>{esc(title)}</b> â€” ultima edizione: {italian_date(files[0])} (<a href=\"feed/{slug}/{files[0]}.epub\">EPUB</a>)</li>")
         if not section_entries:
             continue
         section_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
