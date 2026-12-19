@@ -1,0 +1,44 @@
+name: Giornali quotidiani
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: giornali-kobo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Calibre
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq calibre
+
+      - name: Clone previous editions
+        run: |
+          rm -rf prev
+          git clone --branch gh-pages --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" prev || mkdir -p prev
+
+      - name: Build today's newspapers and OPDS catalog
+        run: python3 build.py prev public
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "Giornali ${{ github.run_id }}"
