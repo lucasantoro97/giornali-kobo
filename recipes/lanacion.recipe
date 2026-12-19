@@ -1,0 +1,92 @@
+__copyright__ = '2008-2015, Darko Miletic <darko.miletic at gmail.com>'
+'''
+lanacion.com.ar
+'''
+
+from calibre.web.feeds.news import BasicNewsRecipe
+
+
+def feed(section):
+    return 'https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/' + section + '/?outputType=xml'
+
+
+class Lanacion(BasicNewsRecipe):
+    title = 'La Nacion'
+    __author__ = 'Darko Miletic'
+    description = 'lanacion.com - Informacion actualizada las 24 horas, con noticias de Argentina y del mundo'
+    publisher = 'La Nacion S.A.'
+    category = 'news, politics, Argentina'
+    oldest_article = 1
+    max_articles_per_feed = 100
+    # The RSS feeds contain the full article text, the article pages
+    # themselves are heavily JavaScript based and metered.
+    use_embedded_content = True
+    auto_cleanup = False
+    no_stylesheets = True
+    encoding = 'utf8'
+    language = 'es_AR'
+    publication_type = 'newspaper'
+    remove_empty_feeds = True
+    ignore_duplicate_articles = {'url'}
+    remove_attributes = ['style', 'height', 'width']
+    extra_css = '''
+                                h1{font-family: TheSans,Arial,sans-serif}
+                                body{font-family: Arial,sans-serif}
+                                img{display: block}
+                                .figcaption{font-size: small; font-style: italic; margin-bottom: 1em}
+                            '''
+
+    conversion_options = {'comment': description, 'tags': category, 'publisher': publisher, 'language': language}
+
+    recipe_specific_options = {
+        'days': {
+            'short': 'Oldest article to download from this news source. In days ',
+            'long': 'For example, 0.5, gives you articles from the past 12 hours',
+            'default': str(oldest_article),
+        }
+    }
+
+    def __init__(self, *args, **kwargs):
+        BasicNewsRecipe.__init__(self, *args, **kwargs)
+        d = self.recipe_specific_options.get('days')
+        if d and isinstance(d, str):
+            self.oldest_article = float(d)
+
+    remove_tags = [
+        dict(name=['iframe', 'embed', 'object', 'meta', 'link', 'button', 'script', 'style', 'svg', 'video']),
+        dict(name='blockquote', attrs={'class': ['instagram-media', 'tiktok-embed']}),
+    ]
+
+    feeds = [
+        ('Politica', feed('politica')),
+        ('Economia', feed('economia')),
+        ('El Mundo', feed('el-mundo')),
+        ('Sociedad', feed('sociedad')),
+        ('Seguridad', feed('seguridad')),
+        ('Opinion', feed('opinion')),
+        ('Editoriales', feed('editoriales')),
+        ('Deportes', feed('deportes')),
+        ('Espectaculos', feed('espectaculos')),
+        ('Cultura', feed('cultura')),
+        ('Tecnologia', feed('tecnologia')),
+        ('Lifestyle', feed('lifestyle')),
+        ('Turismo', feed('turismo')),
+        ('Autos', feed('autos')),
+    ]
+
+    def get_cover_url(self):
+        soup = self.index_to_soup('https://www.frontpages.com/argentina-newspapers/')
+        for img in soup.findAll('img', src=True):
+            if '/la-nacion-' in img['src']:
+                return 'https://www.frontpages.com' + img['src'].replace('.webp', '@2x.webp')
+
+    def preprocess_html(self, soup):
+        # Sub-headings inside articles are marked up as h1
+        for h in soup.findAll('h1'):
+            h.name = 'h3'
+        for img in soup.findAll('img', alt=True):
+            if (alt := img['alt'].strip()) and img.parent and img.parent.name != 'figure':
+                cap = soup.new_tag('div', attrs={'class': 'figcaption'})
+                cap.string = alt
+                img.insert_after(cap)
+        return soup
