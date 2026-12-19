@@ -22,7 +22,10 @@ jobs:
       - name: Install latest Calibre
         run: |
           sudo -v
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libopengl0 libxcb-cursor0
           curl -fsSL https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin
+          ebook-convert --version
 
       - name: Clone previous editions
         run: |
