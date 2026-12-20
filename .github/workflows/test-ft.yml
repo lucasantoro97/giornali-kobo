@@ -1,4 +1,4 @@
-name: Test FT feeds
+name: Test FT recipe
 
 on:
   workflow_dispatch:
@@ -6,18 +6,31 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Fetch FT feeds
+      - uses: actions/checkout@v4
+      - name: Install latest Calibre
         run: |
-          for url in \
-            'https://www.ft.com/firstft?format=rss' \
-            'https://www.ft.com/opinion?format=rss' \
-            'https://www.ft.com/world?format=rss' \
-            'https://www.ft.com/rss/home/uk'; do
-            code=$(curl -sS -L -m 30 -A 'Mozilla/5.0' -o /tmp/feed.xml -w '%{http_code}' "$url" || echo ERR)
-            items=$(grep -c '<item' /tmp/feed.xml || true)
-            size=$(wc -c < /tmp/feed.xml || true)
-            echo "$url status=$code size=$size items=$items"
-            head -c 300 /tmp/feed.xml | tr '\n' ' '
-            echo
-          done
+          sudo -v
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libopengl0 libxcb-cursor0
+          curl -fsSL https://download.calibre-ebook.com/linux-installer.sh | sudo sh /dev/stdin
+          ebook-convert --version
+      - name: Build Financial Times only
+        run: |
+          set -o pipefail
+          ebook-convert recipes/financial_times.recipe /tmp/ft.epub --epub-max-image-size 220x300 2>&1 | tee /tmp/ft.log
+          ls -l /tmp/ft.epub
+          python3 - <<'PY'
+          import zipfile, re
+          z = zipfile.ZipFile('/tmp/ft.epub')
+          arts = [n for n in z.namelist() if re.match(r'feed_\d+/article_\d+/index', n)]
+          print('articles:', len(arts))
+          for n in arts[:5]:
+              txt = re.sub(r'<[^>]+>', ' ', z.read(n).decode('utf-8', 'replace'))
+              txt = re.sub(r'\s+', ' ', txt).strip()
+              print(n, len(txt), txt[:90])
+          PY
+      - name: Show feed errors if any
+        if: always()
+        run: grep -E 'Failed feed|No articles|Failed to download article' /tmp/ft.log | head -20 || true

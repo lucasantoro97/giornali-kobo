@@ -112,6 +112,46 @@ class ft(BasicNewsRecipe):
         ('Others', 'https://www.ft.com/rss/home/uk'),
     ]
 
+    def parse_feeds(self):
+        # FT serves the RSS indexes to a plain HTTP client, while camoufox can
+        # be sent a bot challenge instead, leaving every feed empty. Fetch the
+        # indexes directly and keep camoufox for the article pages.
+        import urllib.request
+
+        from calibre.web.feeds import feed_from_xml
+
+        feeds = self.get_feeds()
+        parsed = []
+        for item in feeds:
+            title, url = (None, item) if isinstance(item, (str, bytes)) else item
+            try:
+                request = urllib.request.Request(
+                    url,
+                    headers={
+                        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+                        'Accept': 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8',
+                    },
+                )
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    raw = response.read()
+                parsed.append(feed_from_xml(
+                    raw,
+                    title=title,
+                    log=self.log,
+                    oldest_article=self.oldest_article,
+                    max_articles_per_feed=self.max_articles_per_feed,
+                    get_article_url=self.get_article_url,
+                ))
+            except Exception as err:
+                self.log.exception('Failed feed: %s (%s)' % (title or url, err))
+        remove = [fl for fl in parsed if len(fl) == 0 and self.remove_empty_feeds]
+        for fl in remove:
+            parsed.remove(fl)
+        if not parsed:
+            # If FT ever starts refusing plain clients, let the browser try.
+            return BasicNewsRecipe.parse_feeds(self)
+        return parsed
+
     def preprocess_raw_html(self, raw, *a):
         root = parse(raw)
         if root.xpath('//article[@id="article-body"]'):
