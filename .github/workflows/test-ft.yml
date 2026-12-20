@@ -1,0 +1,23 @@
+name: Test FT feeds
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch FT feeds
+        run: |
+          for url in \
+            'https://www.ft.com/firstft?format=rss' \
+            'https://www.ft.com/opinion?format=rss' \
+            'https://www.ft.com/world?format=rss' \
+            'https://www.ft.com/rss/home/uk'; do
+            code=$(curl -sS -L -m 30 -A 'Mozilla/5.0' -o /tmp/feed.xml -w '%{http_code}' "$url" || echo ERR)
+            items=$(grep -c '<item' /tmp/feed.xml || true)
+            size=$(wc -c < /tmp/feed.xml || true)
+            echo "$url status=$code size=$size items=$items"
+            head -c 300 /tmp/feed.xml | tr '\n' ' '
+            echo
+          done
