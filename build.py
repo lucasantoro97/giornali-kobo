@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build the daily newspapers and the OPDS catalog for the Kobo Library app."""
 import concurrent.futures
 import datetime
@@ -31,24 +31,23 @@ INTERNATIONAL = [
     ("bbc", "BBC News", "recipes/bbc.recipe"),
     ("independent", "The Independent", "recipes/independent.recipe"),
     ("daily_mail", "Daily Mail", "recipes/daily_mail.recipe"),
-    ("financial_times", "Financial Times", "recipes/financial_times.recipe"),
     ("nytimes", "The New York Times", "recipes/nytimes.recipe"),
     ("washpost", "The Washington Post", "recipes/washpost.recipe"),
     ("latimes", "Los Angeles Times", "recipes/latimes.recipe"),
     ("lemonde", "Le Monde", "recipes/lemonde.recipe"),
-    ("liberation", "LibÃ©ration", "recipes/liberation.recipe"),
-    ("elpais", "El PaÃ­s", "recipes/elpais.recipe"),
+    ("liberation", "Libération", "recipes/liberation.recipe"),
+    ("elpais", "El País", "recipes/elpais.recipe"),
     ("elmundo", "El Mundo", "recipes/elmundo.recipe"),
-    ("elperiodico", "El PeriÃ³dico", "recipes/elperiodico.recipe"),
-    ("clarin", "ClarÃ­n", "recipes/clarin.recipe"),
-    ("lanacion", "La NaciÃ³n", "recipes/lanacion.recipe"),
+    ("elperiodico", "El Periódico", "recipes/elperiodico.recipe"),
+    ("clarin", "Clarín", "recipes/clarin.recipe"),
+    ("lanacion", "La Nación", "recipes/lanacion.recipe"),
     ("folha", "Folha de S.Paulo", "recipes/folha.recipe"),
     ("spiegel", "Der Spiegel", "recipes/spiegel.recipe"),
     ("spiegel_int", "Der Spiegel International", "recipes/spiegel_int.recipe"),
     ("zeit", "Die Zeit", "recipes/zeit.recipe"),
     ("faz", "Frankfurter Allgemeine Zeitung", "recipes/faz.recipe"),
-    ("sueddeutsche", "SÃ¼ddeutsche Zeitung", "recipes/sueddeutsche.recipe"),
-    ("nzz", "Neue ZÃ¼rcher Zeitung", "recipes/nzz.recipe"),
+    ("sueddeutsche", "Süddeutsche Zeitung", "recipes/sueddeutsche.recipe"),
+    ("nzz", "Neue Zürcher Zeitung", "recipes/nzz.recipe"),
     ("japantimes", "The Japan Times", "recipes/japantimes.recipe"),
     ("timesofindia", "The Times of India", "recipes/timesofindia.recipe"),
     ("straitstimes", "The Straits Times", "recipes/straitstimes.recipe"),
@@ -57,14 +56,47 @@ INTERNATIONAL = [
     ("nzherald", "The New Zealand Herald", "recipes/nzherald.recipe"),
     ("smh", "The Sydney Morning Herald", "recipes/smh.recipe"),
     ("cbc", "CBC News", "recipes/cbc.recipe"),
-    ("hurriyet", "HÃ¼rriyet", "recipes/hurriyet.recipe"),
+    ("hurriyet", "Hürriyet", "recipes/hurriyet.recipe"),
     ("moscowtimes", "The Moscow Times", "recipes/moscowtimes.recipe"),
     ("kyivpost", "Kyiv Post", "recipes/kyivpost.recipe"),
+]
+
+ECONOMIA = [
+    ("financial_times", "Financial Times", "recipes/financial_times.recipe"),
+    ("bloomberg", "Bloomberg", "recipes/bloomberg.recipe"),
+    ("bloomberg_businessweek", "Bloomberg Businessweek", "recipes/bloomberg-business-week.recipe"),
+    ("barrons", "Barron's", "recipes/barrons.recipe"),
+    ("handelsblatt", "Handelsblatt", "recipes/handelsblatt.recipe"),
+    ("el_economista", "elEconomista.es", "recipes/el_economista.recipe"),
+    ("business_standard", "Business Standard", "recipes/business_standard.recipe"),
+    ("moneycontrol", "Moneycontrol", "recipes/moneycontrol.recipe"),
+    ("hbr", "Harvard Business Review", "recipes/hbr.recipe"),
+    ("fortune", "Fortune", "recipes/fortune_magazine.recipe"),
+]
+
+TECNOLOGIA = [
+    ("mit_technology_review", "MIT Technology Review", "recipes/mit_technology_review.recipe"),
+    ("wired", "Wired", "recipes/wired.recipe"),
+    ("wired_daily", "Wired Daily", "recipes/wired_daily.recipe"),
+    ("ars_technica", "Ars Technica", "recipes/ars_technica.recipe"),
+    ("the_verge", "The Verge", "recipes/the_verge.recipe"),
+    ("techcrunch", "TechCrunch", "recipes/techcrunch.recipe"),
+    ("the_register", "The Register", "recipes/the_register.recipe"),
+    ("hackernews", "Hacker News", "recipes/hackernews.recipe"),
+    ("heise", "heise online", "recipes/heise.recipe"),
+    ("punto_informatico", "Punto Informatico", "recipes/punto_informatico.recipe"),
+    ("cnetnews", "CNET", "recipes/cnetnews.recipe"),
+    ("zdnet_fr", "ZDNet.fr", "recipes/zdnet.fr.recipe"),
+    ("engadget", "Engadget", "recipes/endgadget.recipe"),
+    ("3dnews", "3DNews", "recipes/3dnews.recipe"),
+    ("android_com_pl", "Android.com.pl", "recipes/android_com_pl.recipe"),
 ]
 
 SECTIONS = [
     ("italiani", "Giornali italiani", ITALIAN),
     ("internazionali", "Giornali internazionali", INTERNATIONAL),
+    ("economia", "Economia", ECONOMIA),
+    ("tecnologia", "Tecnologia", TECNOLOGIA),
 ]
 
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
@@ -159,7 +191,7 @@ def main():
                 link = f"{BASE_URL}/feed/{slug}/{iso}.epub"
                 entries.append(f"""  <entry>
     <id>urn:giornali-kobo:{slug}:{iso}</id>
-    <title>{esc(title)} â€” {italian_date(iso)}</title>
+    <title>{esc(title)} — {italian_date(iso)}</title>
     <updated>{stamp}</updated>
     <author><name>{esc(title)}</name></author>
     <dc:language>it</dc:language>
@@ -185,7 +217,7 @@ def main():
     <content type="text">Ultima edizione: {italian_date(files[0])}</content>
     <link rel="subsection" href="{BASE_URL}/feed/{slug}/index.xml" type="application/atom+xml;profile=opds-catalog"/>
   </entry>""")
-            section_rows.append(f"<li><b>{esc(title)}</b> â€” ultima edizione: {italian_date(files[0])} (<a href=\"feed/{slug}/{files[0]}.epub\">EPUB</a>)</li>")
+            section_rows.append(f"<li><b>{esc(title)}</b> — ultima edizione: {italian_date(files[0])} (<a href=\"feed/{slug}/{files[0]}.epub\">EPUB</a>)</li>")
         if not section_entries:
             continue
         section_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
