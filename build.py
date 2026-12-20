@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import zoneinfo
 
 BASE_URL = "https://lucasantoro97.github.io/giornali-kobo"
@@ -115,25 +116,34 @@ def esc(text):
 
 def build_one(job):
     slug, title, recipe, today_iso, dst = job
-    try:
-        res = subprocess.run(
-            ["ebook-convert", recipe, dst, "--title", f"{title} {today_iso}",
-             "--epub-max-image-size", MAX_IMAGE_SIZE],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900,
-        )
-        ok = res.returncode == 0 and os.path.exists(dst) and os.path.getsize(dst) > 5000
-        size = os.path.getsize(dst) if os.path.exists(dst) else 0
-        tail = res.stdout.decode("utf-8", "replace").strip().splitlines()[-2:]
-        if not ok and os.path.exists(dst):
-            os.remove(dst)
-        return slug, ok, size, " / ".join(tail)[:220]
-    except Exception as error:  # noqa: BLE001
-        if os.path.exists(dst):
+    tmp = (dst[:-5] if dst.endswith(".epub") else dst) + ".new.epub"
+    detail = ""
+    for attempt in range(2):
+        try:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+            res = subprocess.run(
+                ["ebook-convert", recipe, tmp, "--title", f"{title} {today_iso}",
+                 "--epub-max-image-size", MAX_IMAGE_SIZE],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900,
+            )
+            ok = res.returncode == 0 and os.path.exists(tmp) and os.path.getsize(tmp) > 5000
+            size = os.path.getsize(tmp) if os.path.exists(tmp) else 0
+            tail = res.stdout.decode("utf-8", "replace").strip().splitlines()[-2:]
+            detail = " / ".join(tail)[:220]
+            if ok:
+                os.replace(tmp, dst)
+                return slug, True, size, detail
+        except Exception as error:  # noqa: BLE001
+            detail = str(error)
+        if os.path.exists(tmp):
             try:
-                os.remove(dst)
+                os.remove(tmp)
             except OSError:
                 pass
-        return slug, False, 0, str(error)
+        if attempt == 0:
+            time.sleep(5)
+    return slug, False, 0, detail
 
 
 def main():
