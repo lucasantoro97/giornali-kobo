@@ -113,60 +113,76 @@ class ft(BasicNewsRecipe):
     ]
 
     def preprocess_raw_html(self, raw, *a):
-        # with open('/t/raw.html', 'w') as f:
-        #     f.write(raw)
         root = parse(raw)
         if root.xpath('//article[@id="article-body"]'):
             self.log('**has article content')
             return raw
         self.log('**no article content')
         m = re.search(r'type="application/ld\+json">[^<]+?"@type":"NewsArticle"', raw)
-        if m is None:
-            self.abort_article('No article data found in page')
-        raw = raw[m.start() :]
-        raw = raw.split('>', 1)[1]
-        # with open('/t/raw.json', 'w') as f:
-        #     f.write(raw)
-        data = json.JSONDecoder().raw_decode(raw)[0]
-        if 'articleBody' not in data:
-            # Some articles are behind a hard paywall regardless of referrer
-            self.abort_article('Article is behind the paywall')
-        title = data['headline']
-        body = data['articleBody']
-        body = body.replace('\n\n', '<p>')
-        author = ''
-        if 'author' in data:
+        data = None
+        if m is not None:
+            candidate = raw[m.start() :]
+            candidate = candidate.split('>', 1)[1]
             try:
-                author = data['author']['name']
-            except TypeError:
-                author = ' and '.join(x['name'] for x in data['author'])
-        image = desc = title_image_url = ''
+                parsed = json.JSONDecoder().raw_decode(candidate)[0]
+                if isinstance(parsed, dict):
+                    data = parsed
+            except Exception:
+                data = None
+        if data is not None and 'articleBody' in data:
+            title = data.get('headline', '')
+            body = data['articleBody']
+            body = body.replace('\n\n', '<p>')
+            author = ''
+            if 'author' in data:
+                try:
+                    author = data['author']['name']
+                except TypeError:
+                    author = ' and '.join(x['name'] for x in data['author'])
+            image = desc = ''
 
-        def resize_img(img):
-            a = 'https://www.ft.com/__origami/service/image/v2/images/raw/'
-            b = quote(img, safe='')
-            c = '?dpr=2&fit=scale-down&quality=medium&source=next&width=400'
-            # use width = 200, 300, 400,.. 700...
-            return a + b + c
+            def resize_img(img):
+                a = 'https://www.ft.com/__origami/service/image/v2/images/raw/'
+                b = quote(img, safe='')
+                c = '?dpr=2&fit=scale-down&quality=medium&source=next&width=400'
+                return a + b + c
 
-        if data.get('image'):
-            image_url = data['image']['url']
-            if body.__contains__(image_url) is False:
-                title_image_url = resize_img(image_url)
-                image = '<p><img src="{}">'.format(title_image_url)
-        # embedded image links
+            if data.get('image'):
+                image_url = data['image']['url']
+                if body.__contains__(image_url) is False:
+                    title_image_url = resize_img(image_url)
+                    image = '<p><img src="{}">'.format(title_image_url)
 
-        def insert_image(m):
-            url = m.group()[1:-1]
-            if url.__contains__('studio') is False:
-                url = resize_img(url)
-            return '<span><img src="{}"></span></p><p>'.format(url)
+            def insert_image(match):
+                url = match.group()[1:-1]
+                if url.__contains__('studio') is False:
+                    url = resize_img(url)
+                return '<span><img src="{}"></span></p><p>'.format(url)
 
-        body = re.sub(r'\[https://\S+?\]', insert_image, body)
-        if data.get('description'):
-            desc = '<h2>' + data['description'] + '</h2>'
-        html = '<html><body><div class="body_json"><h1>' + title + '</h1>' + desc + '<h3>' + author + '</h3>' + image + '<p>' + body
-        return html
+            body = re.sub(r'\[https://\S+?\]', insert_image, body)
+            if data.get('description'):
+                desc = '<h2>' + data['description'] + '</h2>'
+            return '<html><body><div class="body_json"><h1>' + title + '</h1>' + desc + '<h3>' + author + '</h3>' + image + '<p>' + body
+        # Paywalled article: keep headline and summary from the page metadata.
+        def meta(*props):
+            for prop in props:
+                vals = root.xpath('//meta[@property="%s"]/@content | //meta[@name="%s"]/@content' % (prop, prop))
+                if vals and vals[0].strip():
+                    return vals[0].strip()
+            return ''
+        from html import escape
+        title = meta('og:title', 'twitter:title') or (data.get('headline', '') if data else '')
+        desc = meta('og:description', 'description', 'twitter:description') or (data.get('description', '') if data else '')
+        url = meta('og:url') or (root.xpath('//link[@rel="canonical"]/@href') or [''])[0]
+        parts = ['<html><body><div class="body_json">']
+        if title:
+            parts.append('<h1>' + escape(title) + '</h1>')
+        if desc:
+            parts.append('<p>' + escape(desc) + '</p>')
+        if url:
+            parts.append('<p><a href="' + escape(url) + '">Read on ft.com</a></p>')
+        parts.append('</div></body></html>')
+        return ''.join(parts)
 
     def preprocess_html(self, soup):
         p = soup.find(**classes('o-topper__standfirst'))
