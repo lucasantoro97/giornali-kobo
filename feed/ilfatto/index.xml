@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dc="http://purl.org/dc/terms/">
+  <id>urn:giornali-kobo:ilfatto</id>
+  <title>Il Fatto Quotidiano</title>
+  <updated>2026-12-26T11:12:41Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:ilfatto:2026-12-26</id>
+    <title>Il Fatto Quotidiano — 26 dicembre 2026</title>
+    <updated>2026-12-26T05:00:00Z</updated>
+    <author><name>Il Fatto Quotidiano</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/2026-12-26.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:ilfatto:2026-12-25</id>
+    <title>Il Fatto Quotidiano — 25 dicembre 2026</title>
+    <updated>2026-12-25T05:00:00Z</updated>
+    <author><name>Il Fatto Quotidiano</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/2026-12-25.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:ilfatto:2026-12-24</id>
+    <title>Il Fatto Quotidiano — 24 dicembre 2026</title>
+    <updated>2026-12-24T05:00:00Z</updated>
+    <author><name>Il Fatto Quotidiano</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/2026-12-24.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:ilfatto:2026-12-23</id>
+    <title>Il Fatto Quotidiano — 23 dicembre 2026</title>
+    <updated>2026-12-23T05:00:00Z</updated>
+    <author><name>Il Fatto Quotidiano</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/2026-12-23.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:ilfatto:2026-12-22</id>
+    <title>Il Fatto Quotidiano — 22 dicembre 2026</title>
+    <updated>2026-12-22T05:00:00Z</updated>
+    <author><name>Il Fatto Quotidiano</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/2026-12-22.epub" type="application/epub+zip"/>
+  </entry>
+</feed>

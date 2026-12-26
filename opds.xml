@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:giornali-kobo:root</id>
+  <title>Giornali del giorno</title>
+  <updated>2026-12-26T11:12:41Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:section:italiani</id>
+    <title>Giornali italiani</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">10 testate, ultime edizioni</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/italiani/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:section:internazionali</id>
+    <title>Giornali internazionali</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">32 testate, ultime edizioni</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/internazionali/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:section:economia</id>
+    <title>Economia</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">10 testate, ultime edizioni</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/economia/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:section:tecnologia</id>
+    <title>Tecnologia</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">15 testate, ultime edizioni</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/tecnologia/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+</feed>

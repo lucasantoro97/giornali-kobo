@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:giornali-kobo:section:italiani</id>
+  <title>Giornali italiani</title>
+  <updated>2026-12-26T11:12:41Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/italiani/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:feed:libero</id>
+    <title>Libero Quotidiano</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/libero/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:corriere</id>
+    <title>Corriere della Sera</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/corriere/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:repubblica</id>
+    <title>la Repubblica</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/repubblica/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:lastampa</id>
+    <title>La Stampa</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/lastampa/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:sole24ore</id>
+    <title>Il Sole 24 Ore</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/sole24ore/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:messaggero</id>
+    <title>Il Messaggero</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/messaggero/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:ilfatto</id>
+    <title>Il Fatto Quotidiano</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilfatto/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:ilpost</id>
+    <title>Il Post</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/ilpost/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:adnkronos</id>
+    <title>Adnkronos</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/adnkronos/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:leggo</id>
+    <title>Leggo</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/leggo/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+</feed>

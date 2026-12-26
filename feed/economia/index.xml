@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:giornali-kobo:section:economia</id>
+  <title>Economia</title>
+  <updated>2026-12-26T11:12:41Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/economia/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:feed:financial_times</id>
+    <title>Financial Times</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/financial_times/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:bloomberg</id>
+    <title>Bloomberg</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/bloomberg/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:bloomberg_businessweek</id>
+    <title>Bloomberg Businessweek</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 25 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/bloomberg_businessweek/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:barrons</id>
+    <title>Barron's</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/barrons/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:handelsblatt</id>
+    <title>Handelsblatt</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/handelsblatt/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:el_economista</id>
+    <title>elEconomista.es</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/el_economista/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:business_standard</id>
+    <title>Business Standard</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/business_standard/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:moneycontrol</id>
+    <title>Moneycontrol</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/moneycontrol/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:hbr</id>
+    <title>Harvard Business Review</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 25 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/hbr/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:fortune</id>
+    <title>Fortune</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/fortune/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+</feed>

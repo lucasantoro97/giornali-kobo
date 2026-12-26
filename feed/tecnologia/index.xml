@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:giornali-kobo:section:tecnologia</id>
+  <title>Tecnologia</title>
+  <updated>2026-12-26T11:12:41Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/tecnologia/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:feed:mit_technology_review</id>
+    <title>MIT Technology Review</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/mit_technology_review/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:wired</id>
+    <title>Wired</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/wired/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:wired_daily</id>
+    <title>Wired Daily</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/wired_daily/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:ars_technica</id>
+    <title>Ars Technica</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/ars_technica/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:the_verge</id>
+    <title>The Verge</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/the_verge/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:techcrunch</id>
+    <title>TechCrunch</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/techcrunch/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:the_register</id>
+    <title>The Register</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/the_register/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:hackernews</id>
+    <title>Hacker News</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/hackernews/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:heise</id>
+    <title>heise online</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/heise/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:punto_informatico</id>
+    <title>Punto Informatico</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/punto_informatico/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:cnetnews</id>
+    <title>CNET</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:zdnet_fr</id>
+    <title>ZDNet.fr</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/zdnet_fr/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:engadget</id>
+    <title>Engadget</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/engadget/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:3dnews</id>
+    <title>3DNews</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/3dnews/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:feed:android_com_pl</id>
+    <title>Android.com.pl</title>
+    <updated>2026-12-26T11:12:41Z</updated>
+    <content type="text">Ultima edizione: 26 dicembre 2026</content>
+    <link rel="subsection" href="https://lucasantoro97.github.io/giornali-kobo/feed/android_com_pl/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  </entry>
+</feed>
