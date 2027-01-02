@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dc="http://purl.org/dc/terms/">
+  <id>urn:giornali-kobo:cnetnews</id>
+  <title>CNET</title>
+  <updated>2027-01-02T11:35:35Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:cnetnews:2027-01-02</id>
+    <title>CNET — 2 gennaio 2027</title>
+    <updated>2027-01-02T05:00:00Z</updated>
+    <author><name>CNET</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/2027-01-02.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:cnetnews:2027-01-01</id>
+    <title>CNET — 1 gennaio 2027</title>
+    <updated>2027-01-01T05:00:00Z</updated>
+    <author><name>CNET</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/2027-01-01.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:cnetnews:2026-12-31</id>
+    <title>CNET — 31 dicembre 2026</title>
+    <updated>2026-12-31T05:00:00Z</updated>
+    <author><name>CNET</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/2026-12-31.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:cnetnews:2026-12-30</id>
+    <title>CNET — 30 dicembre 2026</title>
+    <updated>2026-12-30T05:00:00Z</updated>
+    <author><name>CNET</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/2026-12-30.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:cnetnews:2026-12-29</id>
+    <title>CNET — 29 dicembre 2026</title>
+    <updated>2026-12-29T05:00:00Z</updated>
+    <author><name>CNET</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/cnetnews/2026-12-29.epub" type="application/epub+zip"/>
+  </entry>
+</feed>

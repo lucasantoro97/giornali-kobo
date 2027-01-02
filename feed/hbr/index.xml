@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dc="http://purl.org/dc/terms/">
+  <id>urn:giornali-kobo:hbr</id>
+  <title>Harvard Business Review</title>
+  <updated>2027-01-02T11:35:35Z</updated>
+  <author><name>Giornali Kobo</name></author>
+  <link rel="self" href="https://lucasantoro97.github.io/giornali-kobo/feed/hbr/index.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <link rel="start" href="https://lucasantoro97.github.io/giornali-kobo/opds.xml" type="application/atom+xml;profile=opds-catalog"/>
+  <entry>
+    <id>urn:giornali-kobo:hbr:2027-01-02</id>
+    <title>Harvard Business Review — 2 gennaio 2027</title>
+    <updated>2027-01-02T05:00:00Z</updated>
+    <author><name>Harvard Business Review</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/hbr/2027-01-02.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:giornali-kobo:hbr:2027-01-01</id>
+    <title>Harvard Business Review — 1 gennaio 2027</title>
+    <updated>2027-01-01T05:00:00Z</updated>
+    <author><name>Harvard Business Review</name></author>
+    <dc:language>it</dc:language>
+    <link rel="http://opds-spec.org/acquisition" href="https://lucasantoro97.github.io/giornali-kobo/feed/hbr/2027-01-01.epub" type="application/epub+zip"/>
+  </entry>
+</feed>
